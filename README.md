@@ -111,34 +111,11 @@ The frontend implementation contains the chat widget, assistant routing logic, a
 | `frontend-reference/src/data/blogs.ts` | Blog content used by the site and assistant context. |
 | `frontend-reference/package.json` | Frontend dependency reference for React, Vite, Firebase, and TypeScript. |
 
-Useful `App.tsx` reference points:
-
-| Section | Approximate Lines | What It Contains |
-| --- | ---: | --- |
-| Assistant types | `852-875` | Message, link, and quick prompt types. |
-| Assistant knowledge model | `2590-2645` | Knowledge category, entry, API link, and stream event types. |
-| Assistant API config | `2652-2654` | `VITE_ASSISTANT_API_BASE_URL`, non-stream timeout, stream timeout. |
-| Local retrieval helpers | `2782-4217` | Stop words, synonyms, context scoring, prompt selection, fallback answers. |
-| `SiteAssistant` UI | `4497-5120` | Floating chat widget, request routing, streaming, message rendering, citations, actions, quick prompts. |
-| Active Builds card | `6995-7415` | Active builds overview and assistant build routing. |
-| Sai's Assistant case study | `7449-7810` | Architecture page sections, pipeline, diagrams, safeguards, roadmap. |
-| Assistant injection | `11048-11070` | Wraps portfolio pages with the floating assistant widget. |
-
 ### Design Reference
 
 | File | Responsibility |
 | --- | --- |
 | `design-reference/src/index.css` | Original portfolio stylesheet. It includes both the floating assistant UI styles and the Sai's Assistant architecture page styles. |
-
-Useful CSS reference points:
-
-| Section | Approximate Lines | What It Contains |
-| --- | ---: | --- |
-| Base assistant widget styles | `7532-7917` | Launcher, panel, header, messages, links, prompts, input form. |
-| Responsive assistant fixes | `9331-9411` | Mobile assistant panel and composer behavior. |
-| Final assistant behavior fixes | `16778-17747` | Tap-to-open behavior, viewport sizing, dark layer, and visual polish. |
-| Active assistant architecture page | `17990-18279` | Case-study layout, architecture nodes, stack cards, principles, roadmap. |
-| Assistant blueprint refresh | `18511+` | Additional architecture-first layout refinements. |
 
 ## Environment Variables
 
@@ -238,21 +215,3 @@ curl -N -X POST http://localhost:8080/api/chat/stream \
   -H "Content-Type: application/json" \
   -d "{\"sessionId\":\"local-1\",\"message\":\"What backend projects has Sai worked on?\"}"
 ```
-
-## GitHub Publishing Checklist
-
-Before pushing this folder to GitHub:
-
-1. Confirm there are no `.env` files or real API keys.
-2. Keep wallet files, database credentials, Vercel secrets, Firebase service accounts, and private keys out of the repo.
-3. Decide whether to keep `frontend-reference/src/App.tsx` as a full reference file or later extract `SiteAssistant` into a smaller standalone component.
-4. Add screenshots or architecture images only if they do not expose private data.
-5. Push this folder as its own repository.
-
-## Suggested Future Cleanup
-
-- Extract `SiteAssistant` from `App.tsx` into `components/SiteAssistant.tsx`.
-- Move assistant knowledge helpers into `assistant/knowledge.ts`.
-- Move API client logic into `assistant/client.ts`.
-- Extract assistant styles into `assistant.css`.
-- Keep the Spring backend as the long-term production-grade implementation.
