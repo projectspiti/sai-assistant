@@ -1,8 +1,8 @@
 # Sai's Assistant
 
-Sai's Assistant is the AI assistant architecture used behind the portfolio site. This folder is a curated copy of the files related to the assistant implementation, RAG backend, API routes, frontend chat UI reference, and design reference.
+Sai's Assistant is a portfolio-aware AI assistant built with a React chat experience, Vercel API routes, and a Spring Boot RAG backend.
 
-The original portfolio is larger than this package. This copy is meant for GitHub documentation, review, and future extraction into a standalone assistant project.
+The project demonstrates grounded answer generation, website knowledge retrieval, source/action chips, safe fallback behavior, and a production-oriented backend path using Spring Boot, LLM providers, embeddings, and Oracle vector-ready storage.
 
 ## What This Assistant Does
 
@@ -34,7 +34,7 @@ flowchart LR
 ## Folder Map
 
 ```text
-sai-assistant-github-package/
+sai-assistant/
   README.md
   .env.example
   .gitignore
@@ -73,7 +73,7 @@ sai-assistant-github-package/
 | `vercel-api/api/admin/ingest.js` | Protected admin route that reports ingestion readiness and the current knowledge snapshot. It is a blueprint endpoint for future vector upsert integration. |
 | `vercel-api/api/admin/webhook.js` | Protected webhook route for accepting content refresh events. It returns index version and refresh scope for future ingestion jobs. |
 | `vercel-api/api/analytics.js` | Firestore-backed analytics route. It stores and reads events, including `assistant_question`, so the dashboard can show assistant usage. |
-| `vercel-api/vercel.json` | Vercel route/header config copied from the portfolio. Useful as deployment reference for SPA rewrites and no-store API headers. |
+| `vercel-api/vercel.json` | Vercel route/header config for SPA rewrites and no-store API headers. |
 
 ### Spring RAG Backend
 
@@ -99,9 +99,9 @@ sai-assistant-github-package/
 | `spring-rag-backend/src/main/resources/schema-oracle.sql` | Oracle table/index setup for assistant knowledge chunks. |
 | `spring-rag-backend/src/main/resources/application*.yml` | Local and Oracle profile configuration. |
 
-### Frontend Reference
+### Frontend Implementation
 
-The frontend assistant is currently embedded in the larger portfolio app, so this package keeps the full reference files instead of pretending it is already a separate component.
+The frontend implementation contains the chat widget, assistant routing logic, analytics tracking, portfolio knowledge inputs, and the architecture page that explains the system.
 
 | File | Responsibility |
 | --- | --- |
@@ -109,7 +109,7 @@ The frontend assistant is currently embedded in the larger portfolio app, so thi
 | `frontend-reference/src/lib/analytics.ts` | Frontend analytics helper. It tracks `assistant_question` events using `sendBeacon` or `fetch` and keeps a local fallback cache. |
 | `frontend-reference/src/data/portfolio.ts` | Portfolio content used by the site and assistant context. |
 | `frontend-reference/src/data/blogs.ts` | Blog content used by the site and assistant context. |
-| `frontend-reference/package.json` | Original frontend dependency reference for React, Vite, Firebase, and TypeScript. |
+| `frontend-reference/package.json` | Frontend dependency reference for React, Vite, Firebase, and TypeScript. |
 
 Useful `App.tsx` reference points:
 
@@ -191,7 +191,7 @@ ORACLE_PASSWORD=
 
 ### Vercel API Route
 
-The Vercel assistant route is copied as reference. In the original portfolio, it runs through Vercel Functions:
+The Vercel assistant route runs as a serverless function:
 
 ```bash
 npm install
